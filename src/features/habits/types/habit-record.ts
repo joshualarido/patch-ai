@@ -1,0 +1,2 @@
+export type HabitCheckIn = { id: string; checkedInAt: string; status: "completed" | "skipped"; note?: string };
+export type HabitRecord = { id: string; userId: string; title: string; description?: string; frequency: string; status: "active" | "paused" | "archived"; currentStreak: number; completedLast7Days: number; createdAt: string; updatedAt: string; metadata?: Record<string, unknown>; recentCheckIns: HabitCheckIn[] };

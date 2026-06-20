@@ -1,18 +1,19 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+const { redirect } = vi.hoisted(() => ({
+  redirect: vi.fn(),
+}));
+
+vi.mock("next/navigation", () => ({
+  redirect,
+}));
 
 import Home from "./page";
 
-describe("Home", () => {
-  it("introduces PATCH.AI as a personal operating layer", () => {
-    render(<Home />);
+describe("protected app index", () => {
+  it("redirects to chat", () => {
+    Home();
 
-    expect(
-      screen.getByRole("heading", { name: /your day, patched together/i }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/personal assistant for tasks, context, and habits/i),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/phase 1 complete/i)).toBeInTheDocument();
+    expect(redirect).toHaveBeenCalledWith("/chat");
   });
 });
