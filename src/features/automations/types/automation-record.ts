@@ -1,0 +1,2 @@
+export type AutomationRun = { id: string; status: "running" | "success" | "failed" | "skipped"; startedAt: string; finishedAt?: string; output?: string; error?: string };
+export type AutomationRecord = { id: string; userId: string; title: string; promptSummary: string; schedule: string; status: "active" | "paused" | "disabled"; lastRunAt?: string; nextRunAt?: string; integrationContext: string[]; createdAt: string; updatedAt: string; latestRun?: AutomationRun };

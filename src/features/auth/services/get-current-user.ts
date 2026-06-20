@@ -1,23 +1,37 @@
-import type { AppUser } from "../types/app-user";
+import { createServerSupabaseClient } from "@/shared/db/supabase/server";
 
-type GetCurrentUserOptions =
-  | {
-      authMode: "mock";
-      mockUser: AppUser;
-      loadSupabaseUser?: never;
-    }
-  | {
-      authMode: "supabase";
-      mockUser?: never;
-      loadSupabaseUser: () => Promise<AppUser | null>;
-    };
+import { loadCurrentUser } from "./load-current-user";
 
-export async function getCurrentUser(
-  options: GetCurrentUserOptions,
-): Promise<AppUser | null> {
-  if (options.authMode === "mock") {
-    return options.mockUser;
-  }
+export async function getCurrentUser() {
+  const supabase = await createServerSupabaseClient();
 
-  return options.loadSupabaseUser();
+  return loadCurrentUser({
+    getClaims: async () => {
+      const { data, error } = await supabase.auth.getClaims();
+
+      return {
+        data: data
+          ? {
+              claims: {
+                sub: data.claims.sub,
+                email:
+                  typeof data.claims.email === "string"
+                    ? data.claims.email
+                    : undefined,
+              },
+            }
+          : null,
+        error,
+      };
+    },
+    loadProfile: async (userId) => {
+      const { data, error } = await supabase
+        .from("users")
+        .select("email, name")
+        .eq("id", userId)
+        .maybeSingle();
+
+      return error ? null : data;
+    },
+  });
 }

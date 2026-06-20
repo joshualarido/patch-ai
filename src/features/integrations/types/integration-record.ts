@@ -1,0 +1,3 @@
+export type IntegrationResource = { id: string; resourceType: string; externalId: string; title: string; url?: string; lastSyncedAt?: string };
+export type IntegrationActionLog = { id: string; actionType: "read" | "search" | "create" | "update" | "delete" | "execute"; status: "success" | "failed"; createdAt: string; outputSummary?: string; error?: string };
+export type IntegrationRecord = { id: string; userId: string; provider: "google_calendar" | "notion" | "mcp"; label: string; status: "connected" | "disconnected" | "expired" | "revoked" | "error"; scopes: string[]; expiresAt?: string; createdAt: string; updatedAt: string; lastSyncedAt?: string; resources: IntegrationResource[]; recentActions: IntegrationActionLog[] };

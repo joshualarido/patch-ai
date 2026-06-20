@@ -1,6 +1,17 @@
 import { Layers3 } from "lucide-react";
+import { redirect } from "next/navigation";
 
-export default function SignInPage() {
+import { signIn } from "@/features/auth/actions/auth-actions";
+import { SignInForm } from "@/features/auth/components/sign-in-form";
+import { getCurrentUser } from "@/features/auth/services/get-current-user";
+
+export default async function SignInPage() {
+  const user = await getCurrentUser();
+
+  if (user) {
+    redirect("/chat");
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <section className="flex w-full max-w-md flex-col gap-6 rounded-2xl border bg-card p-8 shadow-sm">
@@ -12,13 +23,10 @@ export default function SignInPage() {
             Sign in to PATCH.AI
           </h1>
           <p className="text-sm leading-6 text-muted-foreground">
-            Supabase Auth will be connected in Phase 11. Until then, use
-            <code className="mx-1 rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
-              AUTH_MODE=mock
-            </code>
-            for local development.
+            Enter the email and password for your private PATCH.AI account.
           </p>
         </div>
+        <SignInForm action={signIn} />
       </section>
     </main>
   );
